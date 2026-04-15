@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pengingat Tugas - solusi untuk semua pelajar</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<script>
+document.addEventListener("click", function() {
+    let audio = new Audio("assets/sound/notif.mp3");
+    audio.play().then(()=>audio.pause()).catch(()=>{});
+}, { once: true });
+</script>
+
+<body>
+
+<div id="loginPage" class="container">
+    <h2>📚 Task Reminder</h2>
+
+    <input id="regName" placeholder="Nama Profil">
+    <input id="regUser" placeholder="Username baru">
+    <input id="regPass" type="password" placeholder="Password baru">
+    <button onclick="register()">Daftar</button>
+
+    <hr>
+
+    <input id="loginUser" placeholder="Username">
+    <input id="loginPass" type="password" placeholder="Password">
+    <button onclick="login()">Masuk</button>
+</div>
+
+<div id="inputPage" class="container" style="display:none;">
+    <div id="profileBar"></div>
+
+    <h2>➕ Tambah Tugas</h2>
+    <input id="taskInput" placeholder="Nama tugas">
+    <input type="date" id="dateInput">
+
+    <button onclick="addTask()">Simpan Tugas</button>
+    <button onclick="showListPage()">📋 Lihat Daftar</button>
+    <button onclick="logout()">Logout</button>
+</div>
+
+<div id="listPage" class="container" style="display:none;">
+    <div id="profileBar"></div>
+
+    <button class="nav-btn back-btn" onclick="showInputPage()">⬅ Kembali</button>
+
+    <h2>📋 Daftar Tugas</h2>
+
+    <select onchange="filterTasks(this.value)">
+        <option value="all">Semua</option>
+        <option value="done">Selesai</option>
+        <option value="pending">Belum</option>
+    </select>
+
+    <div id="taskList"></div>
+    <button onclick="logout()">Logout</button>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
